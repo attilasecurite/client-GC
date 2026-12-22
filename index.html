@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Puis-je prospecter ? — Grands Comptes ATTILA</title>
 <style>
-  :root{
-    --attila:#C0392B;--attila-d:#9c2c20;
+  :root{--attila:#C0392B;--attila-d:#9c2c20;
     --vert:#38761D;--vert-bg:#E6F0DF;--vert-tx:#2a5716;
     --orange:#E69138;--orange-bg:#FBEBD6;--orange-tx:#8a4b12;
     --rouge:#CC0000;--rouge-bg:#FADBDB;--rouge-tx:#8f1414;
     --gris:#6b7280;--gris-bg:#eceef1;--gris-bd:#9aa2ad;
-    --ink:#1f2328;--muted:#6b7280;--line:#e6e8eb;--bg:#f3f4f6;
-  }
+    --ink:#1f2328;--muted:#6b7280;--line:#e6e8eb;--bg:#f3f4f6;}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;padding-bottom:env(safe-area-inset-bottom)}
@@ -29,16 +27,15 @@
   #q{width:100%;font-size:18px;padding:15px 44px 15px 16px;border:none;border-radius:12px;background:#fff;color:var(--ink);outline:none;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,.12)}
   #q:disabled{background:#f0eeee;color:#a3a3a3}
   #clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:#e6e8eb;color:#555;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;display:none}
-  .saisie{display:none;width:calc(100% - 32px);margin:12px 16px 0;background:#fff;color:var(--attila);border:2px solid var(--attila);padding:13px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
-  .saisie:active{background:#fbecea}
   .kpis{display:flex;gap:8px;padding:12px 16px 0}
   .kpi{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 8px;text-align:center}
   .kpi .n{font-size:19px;font-weight:900;line-height:1}
-  .kpi .l{font-size:10.5px;font-weight:700;margin-top:3px;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted)}
+  .kpi .l{font-size:10px;font-weight:700;margin-top:3px;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted)}
   .kpi .d{width:9px;height:9px;border-radius:50%;display:inline-block}
   .kpi.v .n{color:var(--vert)}.kpi.v .d{background:var(--vert)}
   .kpi.o .n{color:var(--orange)}.kpi.o .d{background:var(--orange)}
   .kpi.r .n{color:var(--rouge)}.kpi.r .d{background:var(--rouge)}
+  .kcap{text-align:center;font-size:10.5px;color:var(--muted);padding:6px 16px 0}
   .results{padding:12px 16px 20px}
   .hint{color:var(--muted);text-align:center;padding:28px 12px;font-size:14.5px}.hint b{color:var(--ink)}
   .state{text-align:center;padding:40px 18px}.state .big{font-size:34px}.state h2{font-size:17px;margin:12px 0 6px}
@@ -49,7 +46,8 @@
   .row.v{border-left-color:var(--vert)}.row.o{border-left-color:var(--orange)}.row.r{border-left-color:var(--rouge)}.row.x{border-left-color:var(--gris-bd)}
   .dot{flex:none;width:14px;height:14px;border-radius:50%}
   .dot.v{background:var(--vert)}.dot.o{background:var(--orange)}.dot.r{background:var(--rouge)}.dot.x{background:var(--gris-bd)}
-  .rname{font-weight:700;font-size:15.5px}.rgroup{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .rname{font-weight:700;font-size:15px;line-height:1.25}
+  .rsub{font-size:12px;color:var(--muted);margin-top:2px}
   .rchev{margin-left:auto;color:#cbd0d6;font-size:20px;flex:none}
   mark{background:#ffe08a;color:inherit;padding:0 1px;border-radius:3px}
   .ov{position:fixed;inset:0;z-index:50;background:rgba(20,22,25,.5);display:none;align-items:flex-end;justify-content:center}
@@ -60,26 +58,19 @@
   .banner{padding:20px;color:#fff;text-align:center}
   .banner.v{background:var(--vert)}.banner.o{background:var(--orange)}.banner.r{background:var(--rouge)}.banner.x{background:var(--gris)}
   .verdict{font-size:25px;font-weight:900;margin:2px 0 4px}.banner .ico{font-size:38px;line-height:1}
-  .cbody{padding:16px 20px 4px}.cname{font-size:20px;font-weight:800;margin-bottom:2px}.cgrp{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .cbody{padding:16px 20px 4px}.cname{font-size:20px;font-weight:800;margin-bottom:2px;line-height:1.2}.cgrp{font-size:13px;color:var(--muted);margin-bottom:14px}
   .rule{border-radius:11px;padding:14px 15px;font-size:15px;margin-bottom:14px;font-weight:500;border-left:5px solid}
   .rule.v{background:var(--vert-bg);color:var(--vert-tx);border-color:var(--vert)}
   .rule.o{background:var(--orange-bg);color:var(--orange-tx);border-color:var(--orange)}
   .rule.r{background:var(--rouge-bg);color:var(--rouge-tx);border-color:var(--rouge)}
   .rule.x{background:var(--gris-bg);color:#33383f;border-color:var(--gris-bd)}
   .rule b{font-weight:800}
-  .why{font-size:13.5px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.15)}
-  .why span{display:inline-block;background:rgba(255,255,255,.65);border-radius:6px;padding:2px 7px;margin:3px 4px 0 0;font-weight:700}
   .meta{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:14px}
   .meta div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:13.5px}
   .meta div:nth-child(odd){background:#f8f9fa}
-  .meta .k{color:var(--muted);font-weight:600}.meta .val{font-weight:700;text-align:right}.meta a{color:var(--attila);word-break:break-all}
+  .meta .k{color:var(--muted);font-weight:600;flex:none}.meta .val{font-weight:700;text-align:right}
   .act{display:block;width:100%;text-align:center;padding:15px;border-radius:11px;font-size:16px;font-weight:800;border:none;cursor:pointer;margin-bottom:9px}
-  .act.primary{background:var(--attila);color:#fff}.act.ghost{background:#f0f1f3;color:#33383f}.act.edit{background:#1f2328;color:#fff}
-  .shead{position:sticky;top:0;background:var(--attila);color:#fff;padding:16px 20px;font-size:18px;font-weight:800;border-radius:18px 18px 0 0}
-  .form{padding:16px 20px 4px}
-  .fld{margin-bottom:13px}.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
-  .fld input,.fld select{width:100%;font-size:16px;padding:12px;border:2px solid #cbd5e1;border-radius:10px;outline:none;background:#fff}
-  .fld input:focus,.fld select:focus{border-color:var(--attila)}
+  .act.primary{background:var(--attila);color:#fff}.act.ghost{background:#f0f1f3;color:#33383f}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
   .spin{width:34px;height:34px;border:4px solid #dfe2e6;border-top-color:var(--attila);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto}@keyframes sp{to{transform:rotate(360deg)}}
@@ -133,23 +124,22 @@
     <h1>Puis-je prospecter&nbsp;?</h1>
     <div class="lead" id="status">—</div>
     <div class="search">
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Nom du client, enseigne ou groupe…" disabled>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Client, enseigne ou libellé de facturation…" disabled>
       <button id="clear" aria-label="Effacer">×</button>
     </div>
   </div>
-  <button class="saisie" id="saisieBtn" onclick="openForm(null)">➕ Saisie grand compte</button>
   <div class="kpis" id="kpis" style="display:none">
     <div class="kpi v"><div class="n" id="kv">–</div><div class="l"><span class="d"></span>Prospection libre</div></div>
     <div class="kpi o"><div class="n" id="ko">–</div><div class="l"><span class="d"></span>Prévenir la GC</div></div>
     <div class="kpi r"><div class="n" id="kr">–</div><div class="l"><span class="d"></span>Interdit</div></div>
   </div>
+  <div class="kcap" id="kcap" style="display:none">comptes maîtres · les adresses de facturation héritent du feu de leur client</div>
   <div class="results" id="results"></div>
   <div class="foot">Statut officiel issu de la base Grands Comptes ATTILA. En cas de doute, contactez la cellule Grands Comptes.<br>
     <button class="logout" id="logout" style="display:none" onclick="logout()">Se déconnecter de cet appareil</button></div>
 </div>
 
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
-<div class="ov" id="ovf"><div class="card" id="formsheet"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -166,7 +156,7 @@ async function api(action,p){const r=await fetch(API_URL,{method:"POST",body:JSO
 const norm=s=>(s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const CLS={V:"v",O:"o",R:"r","":"x"};
 const q=document.getElementById('q'),results=document.getElementById('results'),clearBtn=document.getElementById('clear'),statusEl=document.getElementById('status');
-let DATA=[], CAN_EDIT=false;
+let DATA=[];
 
 /* ---------- Auth ---------- */
 const authEl=document.getElementById('auth');
@@ -189,7 +179,7 @@ async function verifyCode(){
   catch(e){err.textContent="Connexion impossible. Réessayez.";}
   b.disabled=false;b.textContent="Valider";
 }
-function logout(){forget();DATA=[];CAN_EDIT=false;document.getElementById('kpis').style.display='none';document.getElementById('saisieBtn').style.display='none';document.getElementById('logout').style.display='none';q.disabled=true;q.value='';results.innerHTML='';document.getElementById('step-code').style.display='none';document.getElementById('step-email').style.display='block';document.getElementById('aemail').value='';showAuth();}
+function logout(){forget();DATA=[];document.getElementById('kpis').style.display='none';document.getElementById('kcap').style.display='none';document.getElementById('logout').style.display='none';q.disabled=true;q.value='';results.innerHTML='';document.getElementById('step-code').style.display='none';document.getElementById('step-email').style.display='block';document.getElementById('aemail').value='';showAuth();}
 function boot(){const e=recall(LS.email),t=recall(LS.token),x=parseInt(recall(LS.exp)||"0",10);if(e&&t&&x&&Date.now()<x){hideAuth();loadData();}else{forget();showAuth();setTimeout(()=>document.getElementById('aemail').focus(),100);}}
 
 /* ---------- Données ---------- */
@@ -199,28 +189,31 @@ async function loadData(){
   try{
     const r=await api("data",{email,token});
     if(!r.ok){if(r.error==="auth"||r.error==="expired"){forget();showAuth();statusEl.textContent="session expirée";results.innerHTML='';return;}throw new Error(r.error||"erreur");}
-    DATA=r.clients||[];CAN_EDIT=!!r.canEdit;
-    DATA.forEach(d=>{d._g=norm(d.g);d._e=norm(d.e);d._all=d._g+" "+d._e;});
-    const cnt={V:0,O:0,R:0};DATA.forEach(d=>{if(cnt[d.etat]!=null)cnt[d.etat]++;});
+    DATA=r.clients||[];
+    DATA.forEach(d=>{d._all=norm(d.cli)+" "+norm(d.ens)+" "+norm(d.lib);d._name=d.lib||d.cli;});
+    // KPI = comptes maîtres par feu
+    const cnt={V:0,O:0,R:0};DATA.forEach(d=>{if(d.type==="Compte maître"&&cnt[d.etat]!=null)cnt[d.etat]++;});
     document.getElementById('kv').textContent=cnt.V;document.getElementById('ko').textContent=cnt.O;document.getElementById('kr').textContent=cnt.R;
-    document.getElementById('kpis').style.display='flex';document.getElementById('logout').style.display='inline-block';
-    document.getElementById('saisieBtn').style.display=CAN_EDIT?'block':'none';
+    document.getElementById('kpis').style.display='flex';document.getElementById('kcap').style.display='block';document.getElementById('logout').style.display='inline-block';
     q.disabled=false;const t=new Date();
-    statusEl.innerHTML='<b>'+DATA.length+'</b> clients · à jour '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+(CAN_EDIT?' · éditeur':'');
+    statusEl.innerHTML='<b>'+DATA.length+'</b> entités · à jour '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
     render();
   }catch(e){q.disabled=true;statusEl.textContent="hors ligne";results.innerHTML='<div class="state"><div class="big">⚠️</div><h2>Données non chargées</h2><p>Impossible de lire la base ('+e.message+'). Vérifiez la connexion, puis réessayez.</p><button class="btn" onclick="loadData()">Réessayer</button></div>';}
 }
 function highlight(t,nq){if(!nq)return t;const n=norm(t),i=n.indexOf(nq);if(i<0)return t;return t.slice(0,i)+"<mark>"+t.slice(i,i+nq.length)+"</mark>"+t.slice(i+nq.length);}
 function render(){
   const raw=q.value.trim(),nq=norm(raw);clearBtn.style.display=raw?"block":"none";
-  if(nq.length<1){results.innerHTML='<div class="hint">Tapez un nom de client, d\'enseigne ou de groupe.<br><br><b>Ex :</b> Auchan, Basic Fit, Kiabi, Bigard…</div>';return;}
+  if(nq.length<2){results.innerHTML='<div class="hint">Tapez un nom de <b>client</b>, d\'enseigne ou de <b>libellé de facturation</b> (au moins 2 lettres).<br><br><b>Ex :</b> Clariane, Korian, Carrefour…</div>';return;}
   let m=DATA.filter(d=>d._all.includes(nq));
-  m.sort((a,b)=>{const sa=(a._e||a._g).startsWith(nq)||a._g.startsWith(nq)?0:1,sb=(b._e||b._g).startsWith(nq)||b._g.startsWith(nq)?0:1;if(sa!==sb)return sa-sb;return(a.e||a.g).localeCompare(b.e||b.g);});
-  if(!m.length){results.innerHTML='<div class="hint">Aucun client pour «&nbsp;<b>'+raw.replace(/</g,"&lt;")+'</b>&nbsp;».<br><br>Vérifiez l\'orthographe, ou ce client n\'est <b>pas encore référencé</b> : voyez avec la cellule GC avant toute démarche.'+(CAN_EDIT?'<br><br><button class="btn" onclick="openForm(null)">➕ L\'ajouter à la base</button>':'')+'</div>';return;}
-  const N=Math.min(m.length,60);let h="";
-  for(let i=0;i<N;i++){const d=m[i],c=CLS[d.etat],name=d.e||d.g,grp=d.e&&d.g&&d.e!==d.g?"Groupe : "+d.g:"";
-    h+='<div class="row '+c+'" data-i="'+DATA.indexOf(d)+'"><span class="dot '+c+'"></span><div><div class="rname">'+highlight(name,nq)+'</div>'+(grp?'<div class="rgroup">'+highlight(grp,nq)+'</div>':'')+'</div><span class="rchev">›</span></div>';}
-  if(m.length>N)h+='<div class="hint">+ '+(m.length-N)+' autres résultats — précisez.</div>';
+  m.sort((a,b)=>{const sa=norm(a._name).startsWith(nq)?0:1,sb=norm(b._name).startsWith(nq)?0:1;if(sa!==sb)return sa-sb;
+    if((a.type==="Compte maître")!==(b.type==="Compte maître"))return a.type==="Compte maître"?-1:1;
+    return a._name.localeCompare(b._name);});
+  if(!m.length){results.innerHTML='<div class="hint">Aucun résultat pour «&nbsp;<b>'+raw.replace(/</g,"&lt;")+'</b>&nbsp;».<br><br>Ce client n\'est peut-être pas (encore) dans la base Grands Comptes : voyez avec la cellule GC avant toute démarche.</div>';return;}
+  const N=Math.min(m.length,80);let h="";
+  for(let i=0;i<N;i++){const d=m[i],c=CLS[d.etat],name=d._name;
+    const sub = (d.lib && d.cli) ? "Rattaché à : "+d.cli : (d.ens?"Enseigne : "+d.ens:"");
+    h+='<div class="row '+c+'" data-i="'+DATA.indexOf(d)+'"><span class="dot '+c+'"></span><div><div class="rname">'+highlight(name,nq)+'</div>'+(sub?'<div class="rsub">'+highlight(sub,nq)+'</div>':'')+'</div><span class="rchev">›</span></div>';}
+  if(m.length>N)h+='<div class="hint">+ '+(m.length-N)+' autres résultats — précisez votre recherche.</div>';
   results.innerHTML=h;
 }
 const V={
@@ -229,73 +222,30 @@ const V={
   R:{ico:"⛔",verdict:"AUCUNE DÉMARCHE",rule:"<b>Aucune prospection ni offre.</b> Ce client ne souhaite pas que les agences se présentent."},
   "":{ico:"❓",verdict:"STATUT NON RENSEIGNÉ",rule:"Le statut de ce client n'est pas renseigné.<br><b>Vérifiez auprès de la cellule Grands Comptes avant toute démarche.</b>"}
 };
-function flags(d){const f=[],on=v=>v&&!/^non$/i.test(v.trim());
-  if(on(d.cen))f.push("Centralisation AGC"+(/^oui$/i.test(d.cen.trim())?"":" : "+d.cen));
-  if(on(d.ref))f.push("Référencement ATTILA GC"+(/^oui$/i.test(d.ref.trim())?"":" : "+d.ref));
-  if(on(d.cc))f.push("Contrat cadre"+(/^oui$/i.test(d.cc.trim())?"":" : "+d.cc));return f;}
 function open(d){
-  const c=CLS[d.etat],v=V[d.etat],name=d.e||d.g,fl=flags(d);
+  const c=CLS[d.etat],v=V[d.etat],name=d._name;
   let meta="";const add=(k,val)=>{if(val)meta+='<div><span class="k">'+k+'</span><span class="val">'+val+'</span></div>';};
-  add("Groupe",d.g);if(d.e&&d.e!==d.g)add("Enseigne",d.e);add("Centralisation AGC",d.cen||"—");add("Référencement",d.ref||"—");add("Contrat cadre",d.cc||"—");add("Ouverture client",d.date);
-  if(d.site)meta+='<div><span class="k">Site web</span><a class="val" href="'+d.site+'" target="_blank" rel="noopener">'+d.site.replace(/^https?:\/\//,'')+'</a></div>';
-  let why="";if(d.etat==="O"&&fl.length)why='<div class="why">Motif : '+fl.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+  add("Client (compte maître)",d.cli);
+  if(d.ens) add("Enseigne",d.ens);
+  if(d.lib) add("Libellé de facturation",d.lib);
+  if(d.ville) add("Ville",d.ville);
+  if(d.date) add("Prise d'effet contrat",d.date);
+  const isRattache = d.lib && d.cli;
   let actions="";
   if(d.etat==="O"||d.etat===""){actions+='<button class="act primary" onclick="prevenir('+DATA.indexOf(d)+')">✉️ Copier le message pour la cellule GC</button>';
     if(CELLULE_GC_EMAIL)actions+='<button class="act ghost" onclick="mailGC('+DATA.indexOf(d)+')">Ouvrir un mail à la cellule GC</button>';}
-  if(CAN_EDIT)actions+='<button class="act edit" onclick="closeCard();openForm(DATA['+DATA.indexOf(d)+'])">✎ Modifier ce client</button>';
   actions+='<button class="act ghost" onclick="closeCard()">Fermer</button>';
-  document.getElementById('card').innerHTML='<div class="grab"></div><div class="banner '+c+'"><div class="ico">'+v.ico+'</div><div class="verdict">'+v.verdict+'</div></div><div class="cbody"><div class="cname">'+name+'</div>'+(d.e&&d.e!==d.g?'<div class="cgrp">Groupe : '+d.g+'</div>':'')+'<div class="rule '+c+'">'+v.rule+why+'</div><div class="meta">'+meta+'</div>'+actions+'</div>';
+  document.getElementById('card').innerHTML='<div class="grab"></div><div class="banner '+c+'"><div class="ico">'+v.ico+'</div><div class="verdict">'+v.verdict+'</div></div><div class="cbody"><div class="cname">'+name+'</div>'+(isRattache?'<div class="cgrp">Adresse de facturation rattachée à '+d.cli+'</div>':'')+'<div class="rule '+c+'">'+v.rule+'</div><div class="meta">'+meta+'</div>'+actions+'</div>';
   document.getElementById('ov').classList.add('show');document.body.style.overflow='hidden';
 }
 function closeCard(){document.getElementById('ov').classList.remove('show');document.body.style.overflow='';}
-function msgFor(d){const name=d.e||d.g,st={V:"VERT",O:"ORANGE",R:"ROUGE","":"NON RENSEIGNÉ"}[d.etat];
-  return"Bonjour,\n\nJe souhaite prospecter le client « "+name+" »"+(d.e&&d.e!==d.g?" (groupe "+d.g+")":"")+".\nStatut base Grands Comptes : "+st+".\nCentralisation : "+(d.cen||"—")+" | Référencement : "+(d.ref||"—")+" | Contrat cadre : "+(d.cc||"—")+".\n\nPouvez-vous m'indiquer la marche à suivre ?\n\nAgence : __________\nContact : __________";}
+function msgFor(d){const name=d._name,st={V:"VERT",O:"ORANGE",R:"ROUGE","":"NON RENSEIGNÉ"}[d.etat];
+  return"Bonjour,\n\nJe souhaite prospecter « "+name+" »"+((d.lib&&d.cli)?" (rattaché au compte maître "+d.cli+")":"")+".\nStatut base Grands Comptes : "+st+".\n\nPouvez-vous m'indiquer la marche à suivre ?\n\nAgence : __________\nContact : __________";}
 function prevenir(i){navigator.clipboard.writeText(msgFor(DATA[i])).then(()=>toast("Message copié — collez-le dans votre mail")).catch(()=>toast("Copie impossible sur cet appareil"));}
-function mailGC(i){const d=DATA[i],name=d.e||d.g;location.href="mailto:"+CELLULE_GC_EMAIL+"?subject="+encodeURIComponent("Prospection Grand Compte — "+name)+"&body="+encodeURIComponent(msgFor(d));}
-
-/* ---------- Formulaire éditeurs (ajout / modif) ---------- */
-let currentRow=null;
-function fval(id){return document.getElementById(id).value.trim();}
-function field(id,label,val,type){return '<div class="fld"><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+String(val||"").replace(/"/g,'&quot;')+'"></div>';}
-function openForm(d){
-  if(!CAN_EDIT)return;
-  currentRow = d? d._row : null;
-  const etat = d? d.etat : "";
-  document.getElementById('formsheet').innerHTML=
-    '<div class="shead">'+(d?"Modifier le client":"Ajouter un client")+'</div><div class="form">'
-    + field('f_g','Groupe *', d?d.g:'')
-    + field('f_e','Enseigne (si différente du groupe)', d?d.e:'')
-    + '<div class="fld"><label>ETAT *</label><select id="f_etat">'
-      + ['','V','O','R'].map(o=>'<option value="'+o+'"'+(o===etat?' selected':'')+'>'+({'':'— choisir —',V:'V — Vert (prospection libre)',O:'O — Orange (prévenir la GC)',R:'R — Rouge (interdit)'}[o])+'</option>').join('')
-      + '</select></div>'
-    + '<datalist id="dl"><option value="OUI"><option value="NON"></datalist>'
-    + '<div class="fld"><label>Centralisation AGC</label><input id="f_cen" list="dl" value="'+String(d?d.cen:"").replace(/"/g,'&quot;')+'"></div>'
-    + '<div class="fld"><label>Référencement ATTILA GC</label><input id="f_ref" list="dl" value="'+String(d?d.ref:"").replace(/"/g,'&quot;')+'"></div>'
-    + '<div class="fld"><label>Contrat Cadre ATTILA GC</label><input id="f_cc" list="dl" value="'+String(d?d.cc:"").replace(/"/g,'&quot;')+'"></div>'
-    + field('f_date','Date ouverture (jj/mm/aaaa)', d?d.date:'')
-    + field('f_site','Site web', d?d.site:'', 'url')
-    + '<button class="act primary" id="saveBtn" onclick="saveForm()">'+(d?'Enregistrer les modifications':'Ajouter à la base')+'</button>'
-    + '<button class="act ghost" onclick="closeForm()">Annuler</button></div>';
-  document.getElementById('ovf').classList.add('show');document.body.style.overflow='hidden';
-}
-function closeForm(){document.getElementById('ovf').classList.remove('show');document.body.style.overflow='';}
-async function saveForm(){
-  const c={g:fval('f_g'),e:fval('f_e'),etat:fval('f_etat'),cen:fval('f_cen'),ref:fval('f_ref'),cc:fval('f_cc'),date:fval('f_date'),site:fval('f_site')};
-  if(!c.g && !c.e){toast("Indiquez au moins un groupe ou une enseigne");return;}
-  if(!c.etat){toast("Choisissez l'ETAT (V, O ou R)");return;}
-  const b=document.getElementById('saveBtn');b.disabled=true;b.textContent="Enregistrement…";
-  try{
-    const r = currentRow ? await api("updateClient",{email:recall(LS.email),token:recall(LS.token),row:currentRow,client:c})
-                         : await api("addClient",{email:recall(LS.email),token:recall(LS.token),client:c});
-    if(r.ok){closeForm();toast(currentRow?"Client modifié":"Client ajouté");loadData();}
-    else{toast(r.error||"Erreur");b.disabled=false;b.textContent=currentRow?'Enregistrer les modifications':'Ajouter à la base';}
-  }catch(e){toast("Connexion impossible");b.disabled=false;}
-}
-
+function mailGC(i){const d=DATA[i];location.href="mailto:"+CELLULE_GC_EMAIL+"?subject="+encodeURIComponent("Prospection Grand Compte — "+d._name)+"&body="+encodeURIComponent(msgFor(d));}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400);}
 results.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)open(DATA[+r.dataset.i]);});
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeCard();});
-document.getElementById('ovf').addEventListener('click',e=>{if(e.target.id==='ovf')closeForm();});
 document.getElementById('acode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyCode();});
 document.getElementById('aemail').addEventListener('keydown',e=>{if(e.key==='Enter')requestCode();});
 q.addEventListener('input',render);
